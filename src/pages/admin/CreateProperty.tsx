@@ -211,11 +211,16 @@ export default function CreateProperty() {
             <select
               id="crypto"
               {...register("crypto")}
-              className={`w-full px-4 py-3 border rounded-lg bg-white dark:bg-gray-800 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition-all duration-200 ${
-                errors.crypto
-                  ? "border-red-300 dark:border-red-700 focus:ring-red-500"
-                  : "border-gray-300 dark:border-gray-700"
-              }`}
+              className={`w-full px-4 py-3 border
+                 rounded-lg bg-white dark:bg-gray-800
+                  text-gray-900
+                   dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition-all duration-200
+                    webkit-appearance-none appearance-none
+                   ${
+                     errors.crypto
+                       ? "border-red-300 dark:border-red-700 focus:ring-red-500"
+                       : "border-gray-300 dark:border-gray-700"
+                   }`}
             >
               <option value="BTC">Bitcoin (BTC)</option>
               <option value="ETH">Ethereum (ETH)</option>
