@@ -324,7 +324,7 @@ export default function Landing() {
                 Why PropertyX Crypto?
               </h2>
               <p className="mt-3 text-gray-600 dark:text-gray-300">
-                This project is designed as a professional demo/assignment to
+                This project is designed as a professional demo to
                 highlight practical product thinking and a clean frontend
                 architecture—without relying on a backend.
               </p>
