@@ -1,8 +1,9 @@
-import { useState, useMemo } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import type { Property } from "../data/mockProperties";
 import BuyPropertyModal from "./BuyPropertyModal";
 import { useCryptoPrices } from "../hooks/useCryptoPrices";
+import { DEFAULT_PROPERTY_IMAGE } from "../utils/imageFallback";
 
 interface PropertyCardProps {
   property: Property;
@@ -16,13 +17,20 @@ export default function PropertyCard({
   const navigate = useNavigate();
   const [isModalOpen, setIsModalOpen] = useState(false);
   const { prices } = useCryptoPrices();
+  const [imageSrc, setImageSrc] = useState<string>(
+    property.image?.trim() ? property.image : DEFAULT_PROPERTY_IMAGE
+  );
+
+  useEffect(() => {
+    setImageSrc(property.image?.trim() ? property.image : DEFAULT_PROPERTY_IMAGE);
+  }, [property.image]);
 
   // Calculate live USD value based on current crypto prices
   const liveFiatValue = useMemo(() => {
     const cryptoType = property.crypto.toUpperCase();
-    const livePrice = cryptoType === "BTC" ? prices.BTC : prices.ETH;
+    const livePrice = prices[cryptoType] ?? 0;
     return property.cryptoPrice * livePrice;
-  }, [property.cryptoPrice, property.crypto, prices.BTC, prices.ETH]);
+  }, [property.cryptoPrice, property.crypto, prices]);
 
   const handleCardClick = () => {
     navigate(`/properties/${property.id}`);
@@ -51,8 +59,10 @@ export default function PropertyCard({
       {/* Property Image */}
       <div className="relative w-full h-64 overflow-hidden">
         <img
-          src={property.image}
+          src={imageSrc}
           alt={property.title}
+          loading="lazy"
+          onError={() => setImageSrc(DEFAULT_PROPERTY_IMAGE)}
           className="w-full h-full object-cover hover:scale-105 transition-transform duration-300"
         />
       </div>

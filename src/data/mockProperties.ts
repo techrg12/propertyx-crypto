@@ -74,7 +74,7 @@ export const mockProperties: Property[] = [
     id: "prop-007",
     title: "Luxury Condo with Harbor Views",
     location: "Boston, MA, USA",
-    image: "https://images.unsplash.com/photo-1600607687644-c7171b42498b?w=800",
+    image: "https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?w=800",
     crypto: "BTC",
     cryptoPrice: 5.5,
     estimatedFiatValue: 1980000,

@@ -16,13 +16,13 @@ interface AuthContextType {
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
-// Hardcoded demo users
+// Hardcoded sample users (frontend-only preview)
 const DEMO_USERS: User[] = [
   { email: "admin@propertyx.com", role: "admin" },
   { email: "user@propertyx.com", role: "user" },
 ];
 
-// Demo passwords for each role
+// Sample passwords for each role
 const DEMO_PASSWORDS: Record<string, string> = {
   "admin@propertyx.com": "admin@123",
   "user@propertyx.com": "user@123",
@@ -55,7 +55,7 @@ export function AuthProvider({ children }: AuthProviderProps) {
 
   const login = async (email: string, password: string): Promise<boolean> => {
     // Frontend-only simulation - no API calls
-    // Validate credentials against hardcoded demo users
+    // Validate credentials against sample users
     const expectedPassword = DEMO_PASSWORDS[email];
     if (!expectedPassword || password !== expectedPassword) {
       return false;

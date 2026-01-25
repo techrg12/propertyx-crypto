@@ -14,6 +14,14 @@ export default function Login() {
   const { login } = useAuth();
   const navigate = useNavigate();
 
+  const handleBack = () => {
+    if (typeof window !== "undefined" && window.history.length > 1) {
+      navigate(-1);
+      return;
+    }
+    navigate("/");
+  };
+
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setError("");
@@ -23,12 +31,12 @@ export default function Login() {
       const success = await login(email, password);
 
       if (success) {
-        // Determine role from email (since we know the demo users)
+        // Determine role from email (sample accounts)
         const isAdmin = email === "admin@propertyx.com";
 
         // Redirect based on role
         if (isAdmin) {
-          navigate("/admin/create-property");
+          navigate("/admin/dashboard");
         } else {
           navigate("/properties");
         }
@@ -44,6 +52,35 @@ export default function Login() {
 
   return (
     <div className="min-h-screen flex bg-gray-50 dark:bg-gray-900">
+      {/* Mobile Back Navigation (does not affect desktop layout) */}
+      <div className="lg:hidden fixed top-0 left-0 right-0 z-30 bg-gray-50/90 dark:bg-gray-900/80 backdrop-blur border-b border-gray-200/70 dark:border-gray-700/70">
+        <div className="h-14 flex items-center gap-2 px-4">
+          <button
+            type="button"
+            onClick={handleBack}
+            className="h-11 w-11 inline-flex items-center justify-center rounded-full border border-gray-200 dark:border-gray-700 bg-white/70 dark:bg-gray-900/40 text-gray-800 dark:text-gray-100 hover:bg-white dark:hover:bg-gray-900 transition-colors cursor-pointer focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 dark:focus:ring-offset-gray-900"
+            aria-label="Go back"
+          >
+            <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth={2}
+                d="M10 19l-7-7m0 0l7-7m-7 7h18"
+              />
+            </svg>
+          </button>
+          <div className="leading-tight">
+            <div className="text-sm font-semibold text-gray-900 dark:text-white">
+              PropertyX
+            </div>
+            <div className="text-[11px] text-gray-500 dark:text-gray-400 -mt-0.5">
+              Sign in
+            </div>
+          </div>
+        </div>
+      </div>
+
       {/* Image Section - Hidden on mobile, visible on desktop */}
       <div className="hidden lg:flex lg:w-2/5 relative">
         <div
@@ -62,7 +99,7 @@ export default function Login() {
               to="/"
               className="text-4xl font-bold mb-3 hover:text-indigo-300 transition-colors duration-200 cursor-pointer"
             >
-              PropertyX Crypto
+              PropertyX
             </Link>
             <p className="text-lg text-gray-300 max-w-sm leading-relaxed">
               Your trusted platform for purchasing real estate properties using
@@ -83,7 +120,7 @@ export default function Login() {
                 Welcome Back
               </h1>
               <p className="text-sm text-gray-600 dark:text-gray-400">
-                Sign in to your PropertyX Crypto account
+                Sign in to your PropertyX account
               </p>
             </div>
 
@@ -205,11 +242,11 @@ export default function Login() {
                 </div>
               </div>
 
-              {/* Demo Credentials Hint */}
-              <div className="bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800 rounded-lg p-3">
-                <p className="text-xs text-blue-800 dark:text-blue-300">
-                  <strong>Demo:</strong> Admin: admin@propertyx.com / admin@123
-                  | User: user@propertyx.com / user@123
+              {/* Sample Credentials Hint */}
+              <div className="bg-gray-50 dark:bg-gray-900/30 border border-gray-200 dark:border-gray-700 rounded-lg p-3">
+                <p className="text-xs text-gray-700 dark:text-gray-300">
+                  <strong>Sample access:</strong> Admin: admin@propertyx.com / admin@123
+                  {"  "}•{"  "}User: user@propertyx.com / user@123
                 </p>
               </div>
 

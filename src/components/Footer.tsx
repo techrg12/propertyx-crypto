@@ -11,7 +11,7 @@ export default function Footer() {
           <div className="col-span-1 md:col-span-2">
             <Link to="/">
               <h2 className="text-2xl font-bold text-white mb-3 hover:text-indigo-400 transition-colors cursor-pointer">
-                PropertyX Crypto
+                PropertyX
               </h2>
             </Link>
             <p className="text-gray-400 dark:text-gray-500 max-w-md">
@@ -53,12 +53,20 @@ export default function Footer() {
           </div>
         </div>
 
+        <p className="text-xs text-gray-500 dark:text-gray-600 text-center mb-4">
+          This is a demo application. No real transactions are performed.
+        </p>
+
         {/* Copyright */}
         <div className="border-t border-gray-800 dark:border-gray-700 pt-6">
           <p className="text-sm text-gray-500 dark:text-gray-600 text-center">
-            © {currentYear} PropertyX Crypto. All rights reserved.
+            © {currentYear} PropertyX. All rights reserved.
           </p>
         </div>
+
+        <p className="mt-2 text-xs text-gray-500 dark:text-gray-600 text-center">
+          Built by Rohit Gautam
+        </p>
       </div>
     </footer>
   );

@@ -1,9 +1,14 @@
-# PropertyX Crypto
+# PropertyX (Crypto Marketplace)
 
-> **Assignment Project**  
-> This project is developed as an assignment for internal use only.
+> **Demo Project**  
+> A professional demo / frontend showcase application.
 
 A modern real estate marketplace platform that enables users to purchase properties using cryptocurrency (BTC and ETH). Built with React, TypeScript, and Tailwind CSS.
+
+## 🔗 Links
+
+- **Live Demo**: [propertyx-crypto.vercel.app](https://propertyx-crypto.vercel.app)
+- **Repository**: [github.com/techrg12/propertyx-crypto](https://github.com/techrg12/propertyx-crypto)
 
 ## 🚀 Features
 
@@ -36,7 +41,7 @@ A modern real estate marketplace platform that enables users to purchase propert
 - **Form Validation**: Yup schema validation with react-hook-form
 - **Local Storage**: Persistent data storage for properties and purchases
 - **TypeScript**: Full type safety throughout the application
-- **Dynamic Page Titles**: Automatic page title updates with "PropertyX Crypto | " prefix
+- **Dynamic Page Titles**: Automatic page title updates with "PropertyX | " prefix
 - **Protected Routes**: Authentication and role-based route protection with loading states
 - **Skeleton Loaders**: Reusable skeleton components for cards, tables, and forms
 - **Empty States**: Reusable empty state component with optional CTAs
@@ -59,7 +64,7 @@ A modern real estate marketplace platform that enables users to purchase propert
 1. **Clone the repository**
 
    ```bash
-   git clone <repository-url>
+   git clone https://github.com/techrg12/propertyx-crypto.git
    cd propertyx-crypto
    ```
 
@@ -134,6 +139,8 @@ propertyx-crypto/
 ├── public/
 │   └── favicon.svg          # Application favicon
 ├── src/
+│   ├── assets/
+│   │   └── react.svg
 │   ├── components/          # Reusable components
 │   │   ├── AdminLayout.tsx
 │   │   ├── AdminSidebar.tsx
@@ -141,11 +148,14 @@ propertyx-crypto/
 │   │   ├── EmptyState.tsx
 │   │   ├── Footer.tsx
 │   │   ├── Layout.tsx
+│   │   ├── MarketTicker.tsx
 │   │   ├── Navbar.tsx
 │   │   ├── PropertyCard.tsx
 │   │   ├── PropertyCardSkeleton.tsx
 │   │   ├── ProtectedRoute.tsx
 │   │   └── TableRowSkeleton.tsx
+│   ├── config/
+│   │   └── cryptoMarkets.ts  # Supported crypto config
 │   ├── context/
 │   │   └── AuthContext.tsx   # Authentication context
 │   ├── data/
@@ -169,13 +179,19 @@ propertyx-crypto/
 │   ├── schemas/
 │   │   └── propertySchema.ts # Yup validation schemas
 │   ├── utils/
+│   │   ├── imageFallback.ts   # Image fallback utilities
 │   │   └── propertyStorage.ts # Property storage utilities
 │   ├── App.tsx              # Main app component
 │   ├── main.tsx             # Application entry point
 │   └── index.css            # Global styles
 ├── index.html
+├── eslint.config.js
 ├── package.json
+├── package-lock.json
+├── postcss.config.js
 ├── tsconfig.json
+├── tsconfig.app.json
+├── tsconfig.node.json
 ├── vite.config.ts
 └── tailwind.config.js
 ```
@@ -188,7 +204,7 @@ The landing page includes:
 - **Hero Section**: Compelling headline with supporting text and dual CTAs
 - **How It Works**: 4-step process explanation
 - **Key Features**: 6 feature cards highlighting platform benefits
-- **Why PropertyX Crypto**: Value proposition and architecture explanation
+- **Why PropertyX**: Value proposition and architecture explanation
 - **Call-to-Action**: Strong CTA section linking to properties
 
 ### Real-time Crypto Prices
@@ -197,8 +213,8 @@ The application uses Binance WebSocket API to fetch live BTC and ETH prices. The
 
 - Connects to Binance WebSocket stream
 - Updates prices in real-time
-- Handles reconnection on connection loss
-- Falls back to default prices if WebSocket fails
+- Uses a single guarded connection (stable in React StrictMode)
+- Falls back to default prices if WebSocket is blocked/unavailable (common on some networks/browsers)
 
 ### Property Storage
 
@@ -318,9 +334,9 @@ Authentication is handled via React Context:
 - Property favorites/wishlist
 - Multi-language support
 
-## 📋 Assignment Details
+## 📋 Demo Details
 
-This project is developed as part of an assignment. It demonstrates:
+This project is a demo / sample application built for portfolio and frontend showcase purposes. It demonstrates:
 
 - React and TypeScript development skills
 - Real-time data integration (WebSocket)
@@ -331,21 +347,21 @@ This project is developed as part of an assignment. It demonstrates:
 
 ## ⚠️ Important Notes
 
-- **Internal Use Only**: This project is intended for internal use only
-- **Not for Production**: This is a demonstration/assignment project
+- **Not for Production**: This is a demo application intended for showcasing UI/UX and frontend architecture
 - **No Real Payments**: All transactions are simulated (frontend-only)
 - **Local Storage**: Data is stored in browser localStorage (not persistent across devices)
 
 ## 📄 License & Usage
 
-This project is proprietary and intended for internal assignment purposes only. Unauthorized distribution or use is prohibited.
+This repository is provided as a demo / portfolio project. You can use it for learning and showcasing frontend work.  
+No real transactions are performed.
 
 ## 👥 Project Information
 
-**Project Type**: Assignment Project  
+**Project Type**: Demo / Portfolio Project  
 **Development Status**: Completed  
-**Environment**: Development/Assignment
+**Environment**: Development/Demo
 
 ---
 
-**Assignment Project - Built with React, TypeScript, and Tailwind CSS**
+**Demo Application - Built with React, TypeScript, and Tailwind CSS**
