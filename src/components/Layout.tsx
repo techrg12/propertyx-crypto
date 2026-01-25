@@ -1,5 +1,6 @@
 import Navbar from "./Navbar";
 import Footer from "./Footer";
+import MarketTicker from "./MarketTicker";
 
 interface LayoutProps {
   children: React.ReactNode;
@@ -9,8 +10,9 @@ export default function Layout({ children }: LayoutProps) {
   return (
     <div className="min-h-screen bg-gray-50 dark:bg-gray-900 flex flex-col">
       <Navbar />
+      <MarketTicker />
       {/* Main content with padding-top to account for fixed navbar */}
-      <main className="pt-16 flex-1">
+      <main className="pt-24 flex-1">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
           {children}
         </div>

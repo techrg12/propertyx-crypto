@@ -46,10 +46,10 @@ export default function AdminLayout({ children }: AdminLayoutProps) {
           </button>
           <div className="ml-4">
             <h1 className="text-lg font-bold text-gray-900 dark:text-white">
-              PropertyX Crypto
+              PropertyX
             </h1>
             <p className="text-xs text-gray-500 dark:text-gray-400">
-              Admin Panel
+              Admin Console
             </p>
           </div>
         </header>

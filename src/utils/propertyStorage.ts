@@ -2,6 +2,8 @@ import { mockProperties, type Property } from "../data/mockProperties";
 
 const STORAGE_KEY = "propertyx_all_properties";
 const OLD_STORAGE_KEY = "propertyx_custom_properties";
+const PATCHED_HARBOR_CONDO_IMAGE =
+  "https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?w=800";
 
 /**
  * Migrate from old storage format to new unified format
@@ -45,12 +47,33 @@ export function initializeProperties(): Property[] {
   
   try {
     const parsed = JSON.parse(stored) as Property[];
+
+    // Patch known bad/removed image URLs in existing stored data.
+    let didPatch = false;
+    const patched = parsed.map((p) => {
+      if (p.id !== "prop-007") return p;
+      const current = (p.image ?? "").trim();
+      if (
+        !current ||
+        current.includes("photo-1600607687644-c7171b42498b") ||
+        current.includes("photo-1600607687644-c7171b42498b?w=800") ||
+        current.includes("photo-1522708323590-d24dbb6b0267")
+      ) {
+        didPatch = true;
+        return { ...p, image: PATCHED_HARBOR_CONDO_IMAGE };
+      }
+      return p;
+    });
+    if (didPatch) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(patched));
+    }
+
     // Ensure we always have at least mockProperties
-    if (parsed.length === 0) {
+    if (patched.length === 0) {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(mockProperties));
       return [...mockProperties];
     }
-    return parsed;
+    return patched;
   } catch (error) {
     console.error("Error parsing properties from storage:", error);
     // Fallback to mockProperties if parsing fails

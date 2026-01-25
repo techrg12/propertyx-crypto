@@ -23,15 +23,15 @@ export default function Landing() {
         <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-gray-900 dark:text-white mb-6">
           Buy Property Using Crypto
         </h1>
-        <p className="text-lg md:text-xl text-gray-600 dark:text-gray-300 max-w-2xl mx-auto mb-8 px-4">
+        <p className="text-lg md:text-xl text-gray-600 dark:text-gray-300 leading-relaxed max-w-2xl mx-auto mb-8 px-4">
           Experience the future of real estate transactions. Purchase premium
           properties securely and transparently using cryptocurrency. Fast,
           secure, and borderless property investments.
         </p>
-        <p className="text-base md:text-lg text-gray-600 dark:text-gray-300 max-w-3xl mx-auto mb-10 px-4">
-          PropertyX Crypto is a demo marketplace that showcases a clean, modern
-          flow for browsing listings, viewing live crypto-based pricing, and
-          simulating purchases—alongside an admin panel for managing inventory.
+        <p className="text-base md:text-lg text-gray-600 dark:text-gray-300 leading-relaxed max-w-3xl mx-auto mb-10 px-4">
+          PropertyX is a demo application (frontend showcase) for browsing
+          crypto-priced real estate. See live market prices and instant USD
+          estimates in a clean, modern experience.
         </p>
 
         <div className="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4 px-4">
@@ -51,7 +51,7 @@ export default function Landing() {
       </section>
 
       {/* Feature Highlights */}
-      <section className="py-12 md:py-16">
+      <section className="py-12 md:py-16 border-t border-gray-200/70 dark:border-gray-800/70">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-12">
           {/* Secure Feature */}
@@ -74,7 +74,7 @@ export default function Landing() {
             <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-2">
               Secure
             </h3>
-            <p className="text-gray-600 dark:text-gray-300">
+            <p className="text-gray-600 dark:text-gray-300 leading-relaxed">
               Blockchain-powered security ensures your transactions are safe and
               tamper-proof.
             </p>
@@ -100,7 +100,7 @@ export default function Landing() {
             <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-2">
               Fast
             </h3>
-            <p className="text-gray-600 dark:text-gray-300">
+            <p className="text-gray-600 dark:text-gray-300 leading-relaxed">
               Complete property purchases in minutes, not weeks. No lengthy
               paperwork delays.
             </p>
@@ -132,7 +132,7 @@ export default function Landing() {
             <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-2">
               Transparent
             </h3>
-            <p className="text-gray-600 dark:text-gray-300">
+            <p className="text-gray-600 dark:text-gray-300 leading-relaxed">
               All transactions are recorded on the blockchain, providing
               complete transparency and traceability.
             </p>
@@ -142,15 +142,18 @@ export default function Landing() {
       </section>
 
       {/* How It Works */}
-      <section id="how-it-works" className="py-14 md:py-20 bg-gray-50 dark:bg-gray-950">
+      <section
+        id="how-it-works"
+        className="py-14 md:py-20 bg-gray-50 dark:bg-gray-950 border-t border-gray-200/70 dark:border-gray-800/70"
+      >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl">
             <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 dark:text-white">
               How It Works
             </h2>
-            <p className="mt-3 text-gray-600 dark:text-gray-300">
-              A simple, demo-friendly flow designed to showcase a modern React
-              UI with clean state management and simulated transactions.
+            <p className="mt-3 text-gray-600 dark:text-gray-300 leading-relaxed">
+              A simple demo flow designed for clarity: browse, review details,
+              and confirm a simulated purchase with live USD estimates.
             </p>
           </div>
 
@@ -164,12 +167,12 @@ export default function Landing() {
               {
                 step: "02",
                 title: "Open Details",
-                desc: "Review location, description, and see live price-based calculations for BTC/ETH display.",
+                desc: "Review location, description, and see live price-based calculations for quick comparison.",
               },
               {
                 step: "03",
                 title: "Simulate Purchase",
-                desc: "Confirm a purchase in a modal—stored locally to demonstrate a full user journey.",
+                desc: "Confirm a simulated purchase in a modal for a fast end-to-end flow.",
               },
               {
                 step: "04",
@@ -186,7 +189,7 @@ export default function Landing() {
                     Step {item.step}
                   </span>
                   <span className="text-xs text-gray-500 dark:text-gray-400">
-                    Demo Flow
+                    Flow
                   </span>
                 </div>
                 <h3 className="mt-3 text-lg font-semibold text-gray-900 dark:text-white">
@@ -202,15 +205,15 @@ export default function Landing() {
       </section>
 
       {/* Key Features */}
-      <section className="py-14 md:py-20">
+      <section className="py-14 md:py-20 border-t border-gray-200/70 dark:border-gray-800/70">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl">
             <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 dark:text-white">
               Key Features
             </h2>
-            <p className="mt-3 text-gray-600 dark:text-gray-300">
-              Built to demonstrate modern frontend patterns: routing, protected
-              views, real-time data display, and clean UI components.
+            <p className="mt-3 text-gray-600 dark:text-gray-300 leading-relaxed">
+              A modern demo application experience: real-time data, role-based
+              access, and a responsive UI.
             </p>
           </div>
 
@@ -218,7 +221,7 @@ export default function Landing() {
             {[
               {
                 title: "Real-Time Crypto Display",
-                desc: "Live BTC/ETH prices via WebSocket for display-only UX and instant recalculations.",
+                desc: "Live market pricing via WebSocket for instant USD estimate updates.",
                 icon: (
                   <path
                     strokeLinecap="round"
@@ -265,8 +268,8 @@ export default function Landing() {
                 ),
               },
               {
-                title: "Local Persistence (Demo)",
-                desc: "Properties and purchases are stored in localStorage to simulate a full product flow.",
+                title: "Seamless Experience",
+                desc: "Clear UX patterns with fast interactions and consistent state handling.",
                 icon: (
                   <path
                     strokeLinecap="round"
@@ -315,18 +318,17 @@ export default function Landing() {
         </div>
       </section>
 
-      {/* Why PropertyX Crypto */}
-      <section className="py-14 md:py-20 bg-gray-50 dark:bg-gray-950">
+      {/* Why PropertyX */}
+      <section className="py-14 md:py-20 bg-gray-50 dark:bg-gray-950 border-t border-gray-200/70 dark:border-gray-800/70">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-14 items-start">
             <div>
               <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 dark:text-white">
-                Why PropertyX Crypto?
+                Why PropertyX?
               </h2>
-              <p className="mt-3 text-gray-600 dark:text-gray-300">
-                This project is designed as a professional demo to
-                highlight practical product thinking and a clean frontend
-                architecture—without relying on a backend.
+              <p className="mt-3 text-gray-600 dark:text-gray-300 leading-relaxed">
+                A professional frontend showcase—built for speed and clarity to
+                make crypto-priced real estate browsing feel simple and modern.
               </p>
 
               <div className="mt-6 space-y-4">
@@ -346,18 +348,16 @@ export default function Landing() {
                     <span className="font-semibold text-gray-900 dark:text-white">
                       Real-time integration:
                     </span>{" "}
-                    Binance WebSocket pricing for BTC/ETH display to emulate live
-                    market conditions.
+                    Live market pricing updates USD estimates instantly.
                   </p>
                 </div>
                 <div className="flex gap-3">
                   <div className="mt-1 w-2 h-2 rounded-full bg-indigo-600 dark:bg-indigo-400 shrink-0" />
                   <p className="text-gray-600 dark:text-gray-300">
                     <span className="font-semibold text-gray-900 dark:text-white">
-                      Frontend-only persistence:
+                      Smooth flows:
                     </span>{" "}
-                    localStorage for purchases and properties to demonstrate
-                    end-to-end flows.
+                    Consistent interactions across browsing, details, and checkout.
                   </p>
                 </div>
               </div>
@@ -365,11 +365,11 @@ export default function Landing() {
 
             <div className="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-2xl p-6 sm:p-8 shadow-sm">
               <h3 className="text-lg font-semibold text-gray-900 dark:text-white">
-                Architecture (High-Level)
+                Platform Highlights
               </h3>
               <p className="mt-2 text-sm text-gray-600 dark:text-gray-300">
-                The app is intentionally modular to keep UI, state, and storage
-                responsibilities easy to understand and extend.
+                A clean, responsive marketplace experience with thoughtful UX
+                and role-aware access.
               </p>
 
               <div className="mt-6 space-y-4 text-sm">
@@ -396,8 +396,8 @@ export default function Landing() {
                       WebSocket Hook
                     </p>
                     <p className="text-gray-600 dark:text-gray-300">
-                      Real-time BTC/ETH values for display-only conversion and
-                      UX feedback.
+                      Real-time market pricing for fast recalculations and a
+                      live feel.
                     </p>
                   </div>
                 </div>
@@ -410,8 +410,7 @@ export default function Landing() {
                       Storage Utilities
                     </p>
                     <p className="text-gray-600 dark:text-gray-300">
-                      Centralized property CRUD and simulated purchases using
-                      localStorage.
+                      Centralized property CRUD and smooth purchase flows.
                     </p>
                   </div>
                 </div>
@@ -424,7 +423,7 @@ export default function Landing() {
                       Auth + Protected Routes
                     </p>
                     <p className="text-gray-600 dark:text-gray-300">
-                      Demo auth with role checks to keep admin features gated.
+                      Role-aware access keeps admin features gated.
                     </p>
                   </div>
                 </div>
@@ -435,15 +434,15 @@ export default function Landing() {
       </section>
 
       {/* Bottom CTA */}
-      <section className="py-14 md:py-20">
+      <section className="py-14 md:py-20 border-t border-gray-200/70 dark:border-gray-800/70">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="rounded-2xl bg-indigo-600 dark:bg-indigo-700 px-6 sm:px-10 py-10 sm:py-12 text-center shadow-lg">
             <h2 className="text-2xl sm:text-3xl font-bold text-white">
               Ready to explore properties priced in crypto?
             </h2>
-            <p className="mt-3 text-indigo-100 max-w-2xl mx-auto">
-              Browse the marketplace, open a listing, and see how live BTC/ETH
-              values influence the displayed USD estimate.
+            <p className="mt-3 text-indigo-100 max-w-2xl mx-auto leading-relaxed">
+              Browse the marketplace, open a listing, and see how live market
+              prices influence the displayed USD estimate.
             </p>
             <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3">
               <button

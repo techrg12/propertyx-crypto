@@ -95,11 +95,11 @@ export default function AdminSidebar({ isOpen = false, onClose }: AdminSidebarPr
         <div className="p-6 border-b border-gray-200 dark:border-gray-700">
           <Link to="/" className="flex items-center hover:opacity-80 transition-opacity">
             <h2 className="text-xl font-bold text-gray-900 dark:text-white">
-              PropertyX Crypto
+              PropertyX
             </h2>
           </Link>
           <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">
-            Admin Panel
+            Admin Console
           </p>
         </div>
 
@@ -180,11 +180,11 @@ export default function AdminSidebar({ isOpen = false, onClose }: AdminSidebarPr
           <div>
             <Link to="/" onClick={handleLinkClick} className="flex items-center hover:opacity-80 transition-opacity">
               <h2 className="text-xl font-bold text-gray-900 dark:text-white">
-                PropertyX Crypto
+                PropertyX
               </h2>
             </Link>
             <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">
-              Admin Panel
+              Admin Console
             </p>
           </div>
           <button

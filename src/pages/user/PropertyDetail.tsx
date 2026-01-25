@@ -6,6 +6,7 @@ import EmptyState from "../../components/EmptyState";
 import { useCryptoPrices } from "../../hooks/useCryptoPrices";
 import { usePageTitle } from "../../hooks/usePageTitle";
 import { getPropertyById } from "../../utils/propertyStorage";
+import { DEFAULT_PROPERTY_IMAGE } from "../../utils/imageFallback";
 
 export default function PropertyDetail() {
   const { id } = useParams<{ id: string }>();
@@ -14,6 +15,7 @@ export default function PropertyDetail() {
   const [property, setProperty] = useState<Property | undefined>(undefined);
   const [isLoading, setIsLoading] = useState(true);
   const { prices } = useCryptoPrices();
+  const [imageSrc, setImageSrc] = useState<string>(DEFAULT_PROPERTY_IMAGE);
 
   // Update page title with property title when available
   usePageTitle(property ? property.title : "Property Details");
@@ -22,9 +24,9 @@ export default function PropertyDetail() {
   const liveFiatValue = useMemo(() => {
     if (!property) return 0;
     const cryptoType = property.crypto.toUpperCase();
-    const livePrice = cryptoType === "BTC" ? prices.BTC : prices.ETH;
+    const livePrice = prices[cryptoType] ?? 0;
     return property.cryptoPrice * livePrice;
-  }, [property, prices.BTC, prices.ETH]);
+  }, [property, prices]);
 
   // Load property by id from storage
   useEffect(() => {
@@ -32,6 +34,7 @@ export default function PropertyDetail() {
       const found = getPropertyById(id);
       const t = setTimeout(() => {
         setProperty(found);
+        setImageSrc(found?.image?.trim() ? found.image : DEFAULT_PROPERTY_IMAGE);
         setIsLoading(false);
       }, 450);
       return () => clearTimeout(t);
@@ -140,8 +143,10 @@ export default function PropertyDetail() {
           <div className="w-full order-1">
             <div className="relative w-full h-64 sm:h-80 md:h-96 lg:h-125 rounded-lg overflow-hidden shadow-lg">
               <img
-                src={property.image}
+                src={imageSrc}
                 alt={property.title}
+                loading="lazy"
+                onError={() => setImageSrc(DEFAULT_PROPERTY_IMAGE)}
                 className="w-full h-full object-cover"
               />
             </div>
